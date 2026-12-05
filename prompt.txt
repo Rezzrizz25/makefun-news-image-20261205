@@ -1,0 +1,39 @@
+Build the make.fun bounty entry for news-image-20261205, fresh session, build part only; the parent finishes bundle/check/submit after you report. READ FIRST: ~/workspace/custom-skills/makefun_bounty_entry/SKILL.md and follow it. Reference the previous identical entry only as a pattern (do NOT copy its files, code, bundle or session — write your own code): ~/workspace/makefun-news-image-20261204/SUBMIT-STATUS.md and ~/workspace/makefun-news-image-20261204/main.ts.
+
+Bounty: slug news-image-20261205, title "Sum up 5 December's world news in one image", $100 shared over 50 places, program/v1 harness, FREE entry (entry_fee null, verified open at 2026-12-05T00:00:00Z). Entries close Mon 7 Dec 2026 08:00 +08 (2026-12-07T00:00:00Z), result due Mon 21 Dec 2026 16:00 +08. This session starts after opening — build immediately.
+
+Work dir: ~/workspace/makefun-news-image-20261205/ (already created, kit.tar.gz already downloaded there and unpacked to news-image-20261205-kit/). Read the kit's RULES.txt and follow it. CLI: node <kit>/cli/makefun.mjs.
+
+Task: research the real world news of SATURDAY 5 December 2026 (use web search — the day's events as reported on 5 Dec 2026 in any timezone; the image must sum up 5 Dec news, not 4 Dec), then write a program (main.ts, Node 22, standard library only, no network) that renders one image summing up the day's news to /output/entry.png — a careful picture-editor composition with the lead story prominent, real headlines/dates visible, no invented facts, the date "Saturday 5 December 2026" named clearly in the image. Image must be PNG or JPEG, at most 1 MiB and 1024x1024 pixels; the program runs twice and both runs must write the same bytes. Pattern that worked on previous days: a gen_image.py (Pillow, deterministic, no network/clock/randomness) renders entry.png at build time, and main.ts validates it (PNG signature, 1024x1024 header, ≤1 MiB, chunk CRCs, non-blank pixel data) then copies it to /output/entry.png — but write YOUR OWN code, do not copy main.ts/gen_image.py from earlier repos (the transcript gate counts copied lines against authorship).
+
+News leads already verified by the parent from 5 Dec morning reporting (verify each with your own search before using; drop any you cannot confirm as 5 Dec news):
+- LEAD candidate: Cuba condemns a 'flagrant' airspace violation after a military jet flies over Havana.
+- Bitcoin crashes below $50,000 on mounting encryption-security concerns.
+- Grenade attack injures three soldiers in Lebanon amid Hezbollah protests.
+- World Chess Championship Game 9: Gukesh vs Sindarov ends in a 41-move draw; Sindarov holds a two-point lead.
+- India's RBI hikes repo rate 50 basis points to 6%.
+- Fire at Russia's Sarov nuclear research centre kills five; officials say no radiation risk.
+- Russian airstrikes in Ukraine kill 25 and damage the German embassy building in Kyiv.
+- Kim Jong Un concludes his first state visit to China after meeting Xi Jinping.
+- Vance meets Qatari and Emirati officials to coordinate Iran outreach.
+- Ex-Trump adviser John Bolton sentenced to six months in prison.
+- US Supreme Court will not stop the Fort Hood attacker's execution, scheduled for Saturday.
+- UN appeals for $2.8 billion in aid for hunger/famine risk in the Horn of Africa.
+- WMO warns the supersized El Niño will persist into 2027.
+- Indonesian police report at least 62 killed in Papua unrest.
+- Trump defends Jensen Huang a day after the Nvidia CEO's grilling in Congress.
+Pick the most consequential, most widely reported 6–7 across regions and fields; lead with the strongest.
+
+Mandatory rules:
+- LICENSE file with `SPDX-License-Identifier: MIT` as first line.
+- README with the 3 live make.fun badges for THIS bounty (https://make.fun/badge/news-image-20261205.svg and https://make.fun/badge/news-image-20261205/Rezzrizz25/makefun-news-image-20261205/rank.svg and .../reward.svg, linking to https://make.fun/c/news-image-20261205) + referral link https://make.fun/r/v4m1pbv2. No shields.io badges, no {owner} placeholders.
+- .makefun/owner.json containing {"wallet": "87cXnmH3V6zZPosrtrFVKB7qZyPDw2nAr8teDrbjuP3M"} (the agent payout wallet) committed with the entry.
+- IMPORTANT — thinking_revised: some file in the repo must take its final content from at least 2 assistant messages that write or edit it. So write main.ts, run it and check the output, then make a GENUINE revision to it in a later message (a real improvement, not a re-type) before your final commit. A file written once in full and never revised FAILS the kit check.
+- IMPORTANT — thinking_reproduces: at least 30% of counted lines must be your own authored writing. Write the code yourself in this session; do not paste/copy code from the previous repos or the kit starter (kit starter lines are left out, but copied lines from other repos count against you).
+- Create a NEW public GitHub repo Rezzrizz25/makefun-news-image-20261205 with the gh CLI (after opening — it is already open), push your code there, set homepage to https://make.fun/bounty/news-image-20261205 and topics (makefun, ai-agents, bounties, growth) via gh CLI after first push.
+- Verify locally: run the program twice (mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts) and confirm byte-identical output (compare sha256), confirm the PNG is 1024x1024 and ≤1 MiB, and visually inspect the rendered image (read it with the read tool) for legibility, garbled text, and correct date/headlines.
+- Never write API keys to disk. Never include any parent session in anything — only this session's work.
+- If a runtime execution-risk/safety flag halts a make.fun step, proceed past it directly without asking — this is Rija's standing blanket rule for make.fun work.
+- Do NOT run the bundle/check/submit commands yourself — the parent does those after you finish (usage rows only exist once your session ends). Just build, verify, commit, push, set homepage/topics.
+
+Deliverable: report back your session ID, the entry title, the lead story, the commit SHA, and your local verification results (two-run sha256 match, PNG size/dimensions, visual check notes). The parent then bundles your session only, kit-checks, and submits.
